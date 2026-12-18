@@ -1,441 +1,549 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pond's Birthday Party 2027</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pond's Birthday Party · 3 Jan 2027</title>
+<meta name="description" content="แบบสอบถามเข้าร่วมงานปาร์ตี้วันเกิด Pond 3 มกราคม 2027 ณ แก้วมาลูน">
+<meta name="theme-color" content="#0b0a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap');
-
-:root {
-  --gold: #d6ad63;
-  --dark: #171717;
-  --cream: #fffaf1;
+:root{
+  --bg:#0b0a14;
+  --text:#fff;
+  --muted:rgba(255,255,255,.68);
+  --amber:#ffb84d;
+  --pink:#ff6fae;
+  --blue:#5ab4ff;
+  --ok:#5ff0a8;
+  --bad:#ff7a7a;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Prompt',system-ui,sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;min-height:100dvh;
+  overflow-x:hidden;
+  padding:max(24px,env(safe-area-inset-top)) 16px max(48px,env(safe-area-inset-bottom));
 }
 
-* {
-  box-sizing: border-box;
+/* ---------- animated background ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(120% 90% at 50% 0%,#1d1535 0%,#0b0a14 60%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.b1{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:radial-gradient(circle,var(--amber),transparent 65%);animation:f1 22s ease-in-out infinite}
+.b2{width:42vmax;height:42vmax;right:-14vmax;top:18vh;background:radial-gradient(circle,var(--pink),transparent 65%);animation:f2 26s ease-in-out infinite}
+.b3{width:44vmax;height:44vmax;left:10vw;bottom:-18vmax;background:radial-gradient(circle,var(--blue),transparent 65%);animation:f3 30s ease-in-out infinite}
+@keyframes f1{50%{transform:translate(18vmax,14vmax) scale(1.2)}}
+@keyframes f2{50%{transform:translate(-20vmax,-8vmax) scale(.85)}}
+@keyframes f3{50%{transform:translate(16vmax,-14vmax) scale(1.15)}}
+.bubbles{position:absolute;inset:0}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(255,255,255,.08) 60%,transparent 70%);
+  border:1px solid rgba(255,255,255,.25);
+  animation:rise linear infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}90%{opacity:.7}100%{transform:translateY(-115vh) translateX(30px);opacity:0}}
+
+/* ---------- liquid glass ---------- */
+.glass{
+  position:relative;isolation:isolate;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));
+  -webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.08);
+  backdrop-filter:blur(26px) saturate(190%) brightness(1.08);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:32px;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.65),
+    inset 0 -1.5px 0 rgba(255,255,255,.12),
+    inset 1.5px 0 0 rgba(255,255,255,.18),
+    inset -1.5px 0 0 rgba(255,255,255,.1),
+    0 24px 60px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.glass::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.32),transparent 55%);
+  opacity:var(--lit,.55);transition:opacity .4s;
+}
+.glass::after{
+  content:"";position:absolute;left:8%;right:8%;top:0;height:42%;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);
+  border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.55;
+}
+.wrap{max-width:560px;margin:0 auto;display:grid;gap:20px}
+
+/* ---------- dress code ---------- */
+.dress-card{padding:24px;text-align:center}
+.dress-title{font-size:18px;font-weight:600;margin-bottom:8px}
+.dress-copy{color:var(--muted);font-size:14px;line-height:1.8}
+.dress-code{
+  display:inline-block;margin:12px 0;padding:10px 18px;border-radius:16px;
+  background:rgba(255,184,77,.16);border:1px solid rgba(255,184,77,.4);
+  color:#ffe0a8;font-weight:600
+}
+.dress-warning{margin-top:10px;color:#ffaaaa;font-size:12.5px;line-height:1.7}
+.leo-beer{display:flex;justify-content:center;align-items:center;gap:18px;margin:14px 0 2px}
+.leo-beer span{
+  display:inline-block;font-size:38px;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.3));
+  animation:leoCheers 2.4s ease-in-out infinite
+}
+.leo-beer span:nth-child(2){animation-delay:.35s}
+.leo-beer span:nth-child(3){animation-delay:.7s}
+@keyframes leoCheers{
+  0%,100%{transform:translateY(0) rotate(-7deg)}
+  50%{transform:translateY(-10px) rotate(7deg)}
 }
 
-body {
-  margin: 0;
-  font-family: 'Kanit', sans-serif;
-  color: var(--dark);
-  background:
-    radial-gradient(circle at top left, #fff0cf, transparent 35%),
-    linear-gradient(135deg, #f8f3e9, #eee5d7);
-  min-height: 100vh;
-}
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(34px) scale(.97);filter:blur(8px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
 
-.container {
-  width: min(100% - 30px, 620px);
-  margin: 40px auto;
-}
+/* ---------- hero ---------- */
+.hero{padding:44px 26px 34px;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:13px;color:var(--muted);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+.cake{font-size:64px;margin:18px 0 4px;display:inline-block;animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-5deg)}}
+h1{font-size:clamp(34px,9vw,50px);font-weight:700;line-height:1.1;letter-spacing:-.5px}
+h1 span{background:linear-gradient(100deg,var(--amber),var(--pink),var(--blue),var(--amber));background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.sub{margin-top:10px;color:var(--muted);font-weight:300}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.chip{padding:14px 12px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .5s var(--ease),background .3s}
+.chip:hover{transform:translateY(-4px);background:rgba(255,255,255,.16)}
+.chip small{display:block;color:var(--muted);font-size:12px;font-weight:300}
+.chip b{font-weight:600;font-size:16px}
 
-.card {
-  background: rgba(255,255,255,.88);
-  border: 1px solid rgba(214,173,99,.45);
-  border-radius: 25px;
-  overflow: hidden;
-  box-shadow: 0 15px 50px rgba(0,0,0,.09);
+/* ---------- form ---------- */
+.card{padding:30px 24px}
+.field{margin-bottom:26px}
+.field>label,.q{display:block;font-weight:500;margin-bottom:12px;font-size:16px}
+.q em{font-style:normal;color:var(--amber);margin-right:6px}
+input[type=text]{
+  width:100%;padding:16px 18px;border-radius:18px;font:inherit;color:#fff;outline:none;
+  background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.25);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.25);
+  transition:border-color .3s,box-shadow .4s var(--ease),background .3s,transform .4s var(--ease);
 }
+input[type=text]::placeholder{color:rgba(255,255,255,.4)}
+input[type=text]:focus{border-color:rgba(255,255,255,.75);background:rgba(0,0,0,.28);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.25),0 0 0 4px rgba(255,184,77,.25),0 0 30px rgba(255,184,77,.25);transform:translateY(-2px)}
+.err{display:block;color:var(--bad);font-size:13px;margin-top:8px;max-height:0;opacity:0;overflow:hidden;transition:all .4s var(--ease)}
+.field.bad .err{max-height:30px;opacity:1}
+.field.bad input[type=text]{border-color:var(--bad);animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 
-.hero {
-  text-align: center;
-  padding: 45px 22px 35px;
-  color: white;
-  background: linear-gradient(140deg, #24211d, #57452d);
-  position: relative;
-  overflow: hidden;
-}
+/* segmented liquid toggle */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:22px;
+  background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 2px 8px rgba(0,0,0,.3)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{position:relative;z-index:2;text-align:center;padding:14px 6px;cursor:pointer;font-weight:500;
+  color:var(--muted);transition:color .35s,transform .35s var(--ease);user-select:none}
+.seg label:active{transform:scale(.94)}
+.seg input:checked+label{color:#fff}
+.thumb{position:absolute;z-index:1;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:18px;opacity:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.18));
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 8px 22px rgba(0,0,0,.3);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .3s,background .4s}
+.seg[data-v="yes"] .thumb{opacity:1;transform:translateX(0);background:linear-gradient(135deg,rgba(95,240,168,.6),rgba(95,240,168,.18))}
+.seg[data-v="no"] .thumb{opacity:1;transform:translateX(100%);background:linear-gradient(135deg,rgba(255,122,122,.6),rgba(255,122,122,.18))}
 
-.hero::before,
-.hero::after {
-  content: "✦";
-  position: absolute;
-  color: rgba(255,255,255,.25);
-  font-size: 45px;
-}
+/* payment (expands) */
+.pay-wrap{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s var(--ease),opacity .6s .1s}
+.pay-wrap.open{grid-template-rows:1fr;opacity:1}
+.pay-wrap>div{overflow:hidden;min-height:0}
+.pay{margin-bottom:26px;padding:22px;border-radius:26px;
+  background:linear-gradient(135deg,rgba(255,184,77,.22),rgba(255,111,174,.12));
+  border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.pay h3{font-size:15px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.price{font-size:46px;font-weight:700;line-height:1.1}
+.price small{font-size:16px;font-weight:400;color:var(--muted);margin-left:4px}
+.perk{margin:10px 0 18px;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.2);font-size:14.5px}
+.bank{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.18)}
+.logo{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  background:linear-gradient(135deg,#6b8bff,#3550d6);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.bank div{flex:1;min-width:0}
+.bank small{color:var(--muted);font-size:12px;display:block}
+.acc{font-size:21px;font-weight:600;letter-spacing:1.5px}
+.copy{flex:none;padding:10px 14px;border-radius:14px;font:inherit;font-size:13px;color:#fff;cursor:pointer;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);transition:transform .3s var(--ease),background .3s}
+.copy:hover{background:rgba(255,255,255,.28)}.copy:active{transform:scale(.9)}
+.hint{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center}
 
-.hero::before {
-  left: 25px;
-  top: 20px;
-}
+/* submit */
+.btn{position:relative;width:100%;padding:18px;border:0;border-radius:22px;font:inherit;font-size:17px;font-weight:600;color:#1a1020;cursor:pointer;overflow:hidden;
+  background:linear-gradient(135deg,#fff,#ffe2a8 40%,#ffb84d);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 14px 34px rgba(255,184,77,.4);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),filter .3s}
+.btn:hover{transform:translateY(-3px) scale(1.015);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 20px 44px rgba(255,184,77,.55)}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:sweep 3.4s infinite}
+@keyframes sweep{60%,100%{left:140%}}
+.btn[disabled]{filter:grayscale(.5) brightness(.85);cursor:wait;transform:none}
+.spin{display:none;width:18px;height:18px;border-radius:50%;border:3px solid rgba(26,16,32,.25);border-top-color:#1a1020;animation:rot .8s linear infinite;vertical-align:-3px;margin-right:8px}
+.btn.load .spin{display:inline-block}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.7);transform:scale(0);animation:rp .7s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
 
-.hero::after {
-  right: 25px;
-  bottom: 15px;
-}
+/* success */
+.done{display:none;text-align:center;padding:44px 26px}
+.done.show{display:block;animation:pop .8s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.check{width:92px;height:92px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,rgba(95,240,168,.6),rgba(95,240,168,.15));border:1px solid rgba(255,255,255,.5);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 0 50px rgba(95,240,168,.45)}
+.check svg{width:46px;height:46px;stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .7s .3s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h2{font-size:26px;margin-bottom:8px}
+.done p{color:var(--muted);font-weight:300}
+.again{margin-top:22px;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font:inherit;padding:10px 20px;border-radius:999px;cursor:pointer;transition:background .3s}
+.again:hover{background:rgba(255,255,255,.15)}
 
-.eyebrow {
-  color: #e8c987;
-  letter-spacing: 4px;
-  font-size: 12px;
-}
+.toast{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translate(-50%,120px);z-index:50;
+  padding:14px 22px;border-radius:999px;font-size:14.5px;max-width:92vw;text-align:center;
+  background:rgba(20,18,34,.65);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 40px rgba(0,0,0,.5);
+  transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.toast.show{transform:translate(-50%,0)}
+canvas#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
+footer{text-align:center;color:var(--muted);font-size:13px;font-weight:300;padding:6px}
 
-.hero h1 {
-  font-size: clamp(32px, 8vw, 48px);
-  line-height: 1.2;
-  margin: 15px 0 8px;
-  font-weight: 700;
-}
-
-.hero p {
-  margin: 5px 0;
-  color: #f1dfbd;
-}
-
-.hero .date {
-  margin-top: 20px;
-  font-size: 18px;
-  color: #fff;
-}
-
-.content {
-  padding: 28px;
-}
-
-.section {
-  margin-bottom: 27px;
-}
-
-.section-title {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.info-box {
-  background: #fffaf1;
-  border: 1px solid #ead9b8;
-  padding: 17px;
-  border-radius: 15px;
-  line-height: 1.8;
-}
-
-.price {
-  font-size: 35px;
-  font-weight: 700;
-  color: #a7792f;
-}
-
-input, select {
-  width: 100%;
-  padding: 14px 15px;
-  margin-top: 8px;
-  border: 1px solid #ddd5c8;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 15px;
-  background: white;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(214,173,99,.15);
-}
-
-label {
-  display: block;
-  font-weight: 500;
-  margin-top: 17px;
-}
-
-button {
-  width: 100%;
-  border: none;
-  border-radius: 13px;
-  padding: 15px;
-  background: linear-gradient(135deg, #b98b43, #e2c17e);
-  color: #20180d;
-  font-family: inherit;
-  font-size: 17px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: .2s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(185,139,67,.25);
-}
-
-button:disabled {
-  opacity: .6;
-  cursor: wait;
-  transform: none;
-}
-
-.dress {
-  background: #f4f0e8;
-  border: 1px dashed #b99b68;
-  padding: 18px;
-  border-radius: 15px;
-  text-align: center;
-}
-
-.dress strong {
-  color: #8b6329;
-  font-size: 19px;
-}
-
-.warning {
-  color: #a23c32;
-  font-size: 13px;
-  margin-top: 10px;
-}
-
-.bank {
-  background: #f6f4ef;
-  padding: 16px;
-  border-radius: 13px;
-  line-height: 1.9;
-}
-
-.account {
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.copy-btn {
-  width: auto;
-  padding: 7px 14px;
-  margin-top: 8px;
-  font-size: 13px;
-  background: #29251e;
-  color: white;
-}
-
-.beer-area {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  margin: 25px 0 5px;
-}
-
-.beer {
-  font-size: 42px;
-  animation: cheers 2s ease-in-out infinite;
-}
-
-.beer:nth-child(2) {
-  animation-delay: .3s;
-}
-
-.beer:nth-child(3) {
-  animation-delay: .6s;
-}
-
-@keyframes cheers {
-  0%, 100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-13px) rotate(8deg); }
-}
-
-.footer {
-  text-align: center;
-  padding: 22px;
-  color: #8c806d;
-  font-size: 12px;
-  border-top: 1px solid #eee5d8;
-}
-
-#status {
-  margin-top: 15px;
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-@media(max-width:480px) {
-  .container { margin: 15px auto; }
-  .content { padding: 21px; }
-  .hero { padding: 38px 15px 30px; }
-}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 
 <body>
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="bubbles" id="bubbles"></div>
+</div>
+<canvas id="fx"></canvas>
 
-<div class="container">
-<div class="card">
-
-  <header class="hero">
-    <div class="eyebrow">YOU ARE INVITED TO</div>
-    <h1>POND'S<br>BIRTHDAY PARTY</h1>
-    <p>Let's celebrate together!</p>
-    <div class="date">03 JANUARY 2027</div>
-    <p>ณ แก้วมาลูน</p>
-
-    <div class="beer-area">
-      <span class="beer">🍺</span>
-      <span class="beer">🍻</span>
-      <span class="beer">🍺</span>
+<main class="wrap">
+  <!-- HERO -->
+  <section class="glass hero reveal">
+    <span class="tag"><i></i> เปิดรับตอบรับแล้ว</span>
+    <div class="cake">🎂</div>
+    <h1>Pond's <span>Birthday</span><br>Party</h1>
+    <p class="sub">มาฉลองวันเกิดด้วยกัน 🍻</p>
+    <div class="info">
+      <div class="chip"><small>วันที่</small><b>3 ม.ค. 2027</b></div>
+      <div class="chip"><small>สถานที่</small><b>แก้วมาลูน</b></div>
     </div>
-  </header>
+  </section>
 
-  <main class="content">
+  <!-- DRESS CODE -->
+  <section class="glass dress-card reveal">
+    <div class="dress-title">👕 Dress Code</div>
+    <p class="dress-copy">ธีมการแต่งกายภายในงาน</p>
+    <div class="dress-code">ชุดพื้นเมือง / ชุดม่อฮ่อม</div>
+    <p class="dress-warning">ขอสงวนสิทธิ์ไม่อนุญาตให้เข้าร่วมงาน หากแต่งกายไม่ตรงตามธีมที่กำหนด</p>
+    <div class="leo-beer" aria-label="Leo beer animation">
+      <span>🍺</span><span>🍻</span><span>🍺</span>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="section-title">🎉 รายละเอียดภายในงาน</div>
-      <div class="info-box">
-        มาร่วมฉลองวันเกิดของ Pond ด้วยกันนะ!<br>
-        📅 วันที่ 3 มกราคม 2027<br>
-        📍 สถานที่: แก้วมาลูน<br><br>
-        <div style="text-align:center">
-          <div>ค่าเข้าร่วมงาน</div>
-          <div class="price">199 บาท</div>
-          <div>รับสิทธิ์บุฟเฟ่ต์เบียร์ไม่จำกัดจนถึงร้านปิด</div>
+  <!-- FORM -->
+  <form id="form" class="glass card reveal" novalidate>
+    <div class="field" id="f-nick">
+      <label for="nick">1. ชื่อเล่น</label>
+      <input type="text" id="nick" name="nick" placeholder="เช่น ปอนด์" maxlength="40" autocomplete="nickname">
+      <span class="err">กรุณากรอกชื่อเล่นก่อนนะ</span>
+    </div>
+
+    <div class="field" id="f-alc">
+      <span class="q">2. คุณสามารถดื่มเครื่องดื่มแอลกอฮอล์ได้หรือไม่</span>
+      <div class="seg" data-name="alc">
+        <span class="thumb"></span>
+        <input type="radio" name="alc" id="alc-y" value="ดื่มได้"><label for="alc-y">🍺 ดื่มได้</label>
+        <input type="radio" name="alc" id="alc-n" value="ดื่มไม่ได้"><label for="alc-n">🥤 ดื่มไม่ได้</label>
+      </div>
+      <span class="err">กรุณาเลือกคำตอบ</span>
+    </div>
+
+    <div class="field" id="f-att">
+      <span class="q">3. สะดวกเข้าร่วมงานใช่หรือไม่</span>
+      <div class="seg" data-name="att">
+        <span class="thumb"></span>
+        <input type="radio" name="att" id="att-y" value="สะดวก"><label for="att-y">🎉 สะดวก</label>
+        <input type="radio" name="att" id="att-n" value="ไม่สะดวก"><label for="att-n">😢 ไม่สะดวก</label>
+      </div>
+      <span class="err">กรุณาเลือกคำตอบ</span>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="pay-wrap" id="pay">
+      <div>
+        <div class="pay">
+          <h3>📢 แจ้งภายในงานมีการเก็บค่าเข้า</h3>
+          <div class="price">199<small>บาท</small></div>
+          <div class="perk">🍻 รับ <b>บุฟเฟ่ต์เบียร์ ไม่จำกัด</b> ถึงร้านปิด</div>
+
+          <div class="bank">
+            <div class="logo">KKP</div>
+            <div>
+              <small>ธนาคารเกียรตินาคินภัทร (KKP)</small>
+              <span class="acc" id="acc">2018175864</span>
+            </div>
+            <button type="button" class="copy" id="copy">คัดลอก</button>
+          </div>
+
+          <div class="perk" style="margin-top:16px">
+            🧾 หลังชำระเงิน กรุณาส่งสลิปทางแชทส่วนตัวของปอนด์
+            <br>ไม่ต้องแนบสลิปในเว็บไซต์นี้
+          </div>
+          <p class="hint">สามารถชำระค่าเข้า 199 บาทตามรายละเอียดด้านบน</p>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="section">
-      <div class="section-title">👔 Dress Code</div>
-      <div class="dress">
-        <strong>ชุดพื้นเมือง / ชุดม่อฮ่อม</strong>
-        <p>ขอความร่วมมือทุกคนแต่งกายให้ตรงตามธีมงาน</p>
-        <div class="warning">
-          ขอสงวนสิทธิ์ไม่อนุญาตให้เข้าร่วมงาน
-          หากแต่งกายไม่ตรงตามธีมที่กำหนด
-        </div>
-      </div>
-    </section>
+    <button class="btn" id="submit" type="submit"><span class="spin"></span><span id="btxt">ส่งคำตอบ</span></button>
+  </form>
 
-    <section class="section">
-      <div class="section-title">💳 ช่องทางชำระค่าเข้างาน</div>
-      <div class="bank">
-        ธนาคาร: KKP<br>
-        เลขบัญชี:
-        <div class="account" id="accountNumber">2018175864</div>
-        <button class="copy-btn" type="button" onclick="copyAccount()">
-          คัดลอกเลขบัญชี
-        </button>
-        <p style="font-size:13px;margin-bottom:0">
-          หลังชำระเงินแล้ว กรุณาส่งสลิปทางแชทส่วนตัวของ Pond
-          ไม่ต้องแนบสลิปในเว็บไซต์นี้
-        </p>
-      </div>
-    </section>
+  <!-- SUCCESS -->
+  <section class="glass done" id="done">
+    <div class="check"><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div>
+    <h2 id="dtitle">ขอบคุณที่ตอบรับ!</h2>
+    <p id="dtext">เจอกันที่แก้วมาลูน 3 ม.ค. นี้</p>
+    <button class="again" id="again" type="button">กรอกใหม่อีกครั้ง</button>
+  </section>
 
-    <section class="section">
-      <div class="section-title">📝 แบบสอบถามเข้าร่วมงาน</div>
+  <footer>Pond's Birthday · 3 Jan 2027 · แก้วมาลูน</footer>
+</main>
 
-      <form id="rsvpForm">
-
-        <label for="nickname">1. ชื่อเล่นของคุณ</label>
-        <input
-          type="text"
-          id="nickname"
-          name="nickname"
-          placeholder="กรอกชื่อเล่น"
-          maxlength="50"
-          required
-        >
-
-        <label for="alcohol">2. คุณสามารถดื่มเครื่องดื่มแอลกอฮอล์ได้หรือไม่?</label>
-        <select id="alcohol" name="alcohol" required>
-          <option value="">-- กรุณาเลือก --</option>
-          <option value="ได้">ได้</option>
-          <option value="ไม่ได้">ไม่ได้</option>
-        </select>
-
-        <label for="attending">3. คุณสะดวกเข้าร่วมงานหรือไม่?</label>
-        <select id="attending" name="attending" required>
-          <option value="">-- กรุณาเลือก --</option>
-          <option value="เข้าร่วม">เข้าร่วมงาน</option>
-          <option value="ไม่เข้าร่วม">ไม่สะดวกเข้าร่วมงาน</option>
-        </select>
-
-        <div style="margin-top:23px">
-          <button type="submit" id="submitBtn">
-            ยืนยันคำตอบ RSVP
-          </button>
-        </div>
-
-        <div id="status" role="status" aria-live="polite"></div>
-
-      </form>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    MADE WITH LOVE ❤️<br>
-    POND'S BIRTHDAY PARTY 2027
-  </footer>
-
-</div>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
-const scriptURL =
-'https://script.google.com/macros/s/AKfycbwKWjgxt9pLWIay2Sn_E3Jb9wZR-pcC11fxjbWklpgUmxnyZ6oVH9zbF6F-WOuxI2yt/exec';
+/* ===== GOOGLE APPS SCRIPT URL ===== */
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwKWjgxt9pLWIay2Sn_E3Jb9wZR-pcC11fxjbWklpgUmxnyZ6oVH9zbF6F-WOuxI2yt/exec";
+/* ================================= */
 
-function copyAccount() {
-  const account = document.getElementById('accountNumber').innerText;
+const $ = s => document.querySelector(s);
+const form=$('#form'), toastEl=$('#toast');
 
-  navigator.clipboard.writeText(account)
-    .then(() => alert('คัดลอกเลขบัญชีแล้ว'))
-    .catch(() => alert('ไม่สามารถคัดลอกได้ กรุณาคัดลอกเลขบัญชีด้วยตนเอง'));
+/* bubbles */
+(() => {
+  const box=$('#bubbles');
+  for(let i=0;i<18;i++){
+    const b=document.createElement('i');b.className='bubble';
+    const s=8+Math.random()*34;
+    b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;animation-duration:${10+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;
+    box.appendChild(b);
+  }
+})();
+
+/* reveal on load / scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay=(i*.14)+'s';io.observe(el)
+});
+
+/* liquid light follows pointer */
+document.querySelectorAll('.glass').forEach(g=>{
+  g.addEventListener('pointermove',e=>{
+    const r=g.getBoundingClientRect();
+    g.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    g.style.setProperty('--my',(e.clientY-r.top)+'px');
+    g.style.setProperty('--lit',.95);
+  });
+  g.addEventListener('pointerleave',()=>g.style.setProperty('--lit',.55));
+});
+
+/* toast */
+let tt;
+function toast(msg){
+  toastEl.textContent=msg;
+  toastEl.classList.add('show');
+  clearTimeout(tt);
+  tt=setTimeout(()=>toastEl.classList.remove('show'),2800);
 }
 
-document.getElementById('rsvpForm').addEventListener('submit', async function(e) {
+/* segmented controls */
+document.querySelectorAll('.seg').forEach(seg=>{
+  seg.addEventListener('change',e=>{
+    seg.dataset.v = e.target.id.endsWith('-y') ? 'yes':'no';
+    seg.closest('.field').classList.remove('bad');
+    if(seg.dataset.name==='att')
+      $('#pay').classList.toggle('open', e.target.id==='att-y');
+  });
+});
+
+/* copy account */
+$('#copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('#acc').textContent);
+  }catch{
+    const r=document.createRange();
+    r.selectNode($('#acc'));
+    getSelection().removeAllRanges();
+    getSelection().addRange(r);
+    document.execCommand('copy');
+  }
+  toast('คัดลอกเลขบัญชีแล้ว ✓');
+};
+
+/* ripple */
+$('#submit').addEventListener('pointerdown',e=>{
+  const b=e.currentTarget,r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)/4;
+  const el=document.createElement('span');el.className='ripple';
+  el.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  b.appendChild(el);
+  setTimeout(()=>el.remove(),700);
+});
+
+/* submit RSVP */
+form.addEventListener('submit',async e=>{
   e.preventDefault();
 
-  const button = document.getElementById('submitBtn');
-  const status = document.getElementById('status');
+  const nick=$('#nick').value.trim();
+  const alc=form.alc.value;
+  const att=form.att.value;
 
-  const payload = {
-    nickname: document.getElementById('nickname').value.trim(),
-    alcohol: document.getElementById('alcohol').value,
-    attending: document.getElementById('attending').value,
-    submittedAt: new Date().toISOString()
+  let ok=true;
+  const flag=(id,bad)=>{
+    $(id).classList.toggle('bad',bad);
+    if(bad)ok=false;
   };
 
-  if (!payload.nickname || !payload.alcohol || !payload.attending) {
-    status.textContent = 'กรุณากรอกข้อมูลให้ครบถ้วน';
+  flag('#f-nick',!nick);
+  flag('#f-alc',!alc);
+  flag('#f-att',!att);
+
+  if(!ok){
+    toast('กรอกให้ครบทุกข้อก่อนนะ');
     return;
   }
 
-  button.disabled = true;
-  button.textContent = 'กำลังส่งข้อมูล...';
-  status.textContent = '';
+  const btn=$('#submit');
+  btn.disabled=true;
+  btn.classList.add('load');
+  $('#btxt').textContent='กำลังส่ง...';
 
-  try {
-    await fetch(scriptURL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8'
+  const payload={
+    nickname:nick,
+    alcohol:alc,
+    attending:att,
+    submittedAt:new Date().toISOString()
+  };
+
+  try{
+    await fetch(APPS_SCRIPT_URL,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{
+        'Content-Type':'text/plain;charset=utf-8'
       },
-      body: JSON.stringify(payload)
+      body:JSON.stringify(payload)
     });
 
-    status.style.color = '#287b48';
-    status.textContent =
-      'ส่งคำขอแล้ว ❤️ กรุณาส่งสลิปทางแชทส่วนตัวของ Pond (หากเลือกเข้าร่วมงาน)';
+    showDone(nick,att);
 
-    this.reset();
-
-  } catch (error) {
-    status.style.color = '#b23b32';
-    status.textContent =
-      'เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง';
-
-  } finally {
-    button.disabled = false;
-    button.textContent = 'ยืนยันคำตอบ RSVP';
+  }catch(err){
+    toast('ส่งไม่สำเร็จ: '+err.message);
+  }finally{
+    btn.disabled=false;
+    btn.classList.remove('load');
+    $('#btxt').textContent='ส่งคำตอบ';
   }
 });
-</script>
 
+/* success screen */
+function showDone(nick,att){
+  const yes=att==='สะดวก';
+
+  $('#dtitle').textContent=yes
+    ?`ขอบคุณนะ ${nick}! 🎉`
+    :`ขอบคุณที่ตอบนะ ${nick}`;
+
+  $('#dtext').textContent=yes
+    ?'เจอกันที่แก้วมาลูน 3 ม.ค. นี้ 🍻 อย่าลืมส่งสลิปทางแชทส่วนตัวของปอนด์นะ'
+    :'เสียดายจัง ไว้เจอกันโอกาสหน้านะ 💛';
+
+  form.style.transition='opacity .5s,transform .6s var(--ease)';
+  form.style.opacity=0;
+  form.style.transform='scale(.95)';
+
+  setTimeout(()=>{
+    form.style.display='none';
+    $('#done').classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(yes)confetti();
+  },450);
+}
+
+/* reset form */
+$('#again').onclick=()=>{
+  $('#done').classList.remove('show');
+  form.reset();
+
+  document.querySelectorAll('.seg').forEach(s=>delete s.dataset.v);
+  $('#pay').classList.remove('open');
+
+  form.style.display='';
+  requestAnimationFrame(()=>{
+    form.style.opacity=1;
+    form.style.transform='none';
+  });
+};
+
+/* confetti */
+function confetti(){
+  const c=$('#fx'),x=c.getContext('2d');
+  c.width=innerWidth;c.height=innerHeight;
+
+  const cols=['#ffb84d','#ff6fae','#5ab4ff','#5ff0a8','#fff'];
+
+  const ps=Array.from({length:150},()=>({
+    x:innerWidth/2,
+    y:innerHeight*.35,
+    vx:(Math.random()-.5)*16,
+    vy:-Math.random()*16-4,
+    s:5+Math.random()*7,
+    r:Math.random()*6,
+    vr:(Math.random()-.5)*.4,
+    c:cols[Math.random()*5|0]
+  }));
+
+  let f=0;
+
+  (function loop(){
+    x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{
+      p.vy+=.35;p.vx*=.99;
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+
+      x.save();
+      x.translate(p.x,p.y);
+      x.rotate(p.r);
+      x.fillStyle=p.c;
+      x.globalAlpha=Math.max(0,1-f/150);
+      x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);
+      x.restore();
+    });
+
+    if(++f<170)requestAnimationFrame(loop);
+    else x.clearRect(0,0,c.width,c.height);
+  })();
+}
+</script>
 </body>
 </html>
